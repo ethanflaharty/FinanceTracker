@@ -1,0 +1,17 @@
+# Ignore all OS-generated files
+.DS_Store
+Thumbs.db
+
+# Ignore node_modules (for Node.js projects)
+node_modules/
+
+# Ignore Python cache files
+__pycache__/
+
+# Ignore IDE files
+.vscode/
+.idea/
+
+# Ignore other unnecessary files/folders
+*.log
+*.tmp

@@ -37,3 +37,15 @@ pokemon_home_total = 0
 norton_total = 0
 BandN_total = 0 
 bootdev_total = 0
+
+guilt_free_percent = 0.50
+
+house_savings_percent = 0.40
+travel_savings_percent = 0.15
+random_investing_percent = 0.15
+tattoo_savings_percent = 0.20
+future_wedding_savings_percent = 0.10
+savings_percent = 0.50
+
+tattoo_savings_total = 0
+future_wedding_savings_total = 0

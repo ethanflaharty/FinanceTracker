@@ -1,4 +1,3 @@
-import json
 import tkinter as tk
 from tkinter import ttk
 from constants import *
@@ -6,6 +5,17 @@ from variable_saves import load_variable, save_variable
 
 
 def main():
+    window = tk.Tk()
+    window.title("Finance Tracker")
+
+    window_width = 950
+    window_height = 600
+    screen_width = window.winfo_screenwidth()
+    screen_height = window.winfo_screenheight()
+    center_x = int(screen_width/2 - window_width/2)
+    center_y = int(screen_height/2 - window_height/2)
+    window.geometry(f"{window_width}x{window_height}+{center_x}+{center_y}")
+
     check_input = input("Current Check: ")
     current_check = float(check_input)
     after_bills = current_check - total_bills
@@ -140,6 +150,33 @@ def main():
     long_term_inv = current_check - roth_ira - hsa
     current_check = round(long_term_inv, 2)
     print(f"Left after bills and long term investments: ${current_check}, Taken out for Roth IRA: ${roth_ira}, Taken out for HSA: ${hsa}")
+
+    if current_check > 0:
+        guilt_free_spending = current_check * guilt_free_percent
+        total_savings = current_check * savings_percent
+        house_savings = total_savings * house_savings_percent
+        travel_savings = total_savings * travel_savings_percent
+        random_investing = total_savings * random_investing_percent
+        tattoo_savings = total_savings * tattoo_savings_percent
+        future_wedding_savings = total_savings * future_wedding_savings_percent
+
+        print(f"Total added to Guilt Free Spending: ${round(guilt_free_spending, 2)}")
+        print(f"Total being added to all savings: ${round(total_savings, 2)}")
+        print(f"Total being added to House Savings: ${round(house_savings, 2)}")
+        print(f"Total being added to Travel Savings: ${round(travel_savings, 2)}")
+        print(f"Total being added to Random Investments: ${round(random_investing, 2)}")
+        print(f"Total being added to Tattoo Savings total: ${round(tattoo_savings, 2)}")
+        tattoo_savings_total = load_variable("tattoo_savings_total")
+        tattoo_savings_total += tattoo_savings
+        print(f"Updated Tattoo Savings total: ${round(tattoo_savings_total, 2)}")
+        save_variable("tattoo_savings_total", tattoo_savings_total)
+        print(f"Total being added to Future Wedding Savings total: ${round(future_wedding_savings_total, 2)}")
+        future_wedding_savings_total = load_variable("future_wedding_savings_total")
+        future_wedding_savings += future_wedding_savings
+        print(f"Updated Future Wedding Savings total: ${round(future_wedding_savings_total, 2)}")
+        save_variable("future_wedding_savings_total", future_wedding_savings_total)
+
+        window.mainloop()
 
 if __name__ == "__main__":
     main()

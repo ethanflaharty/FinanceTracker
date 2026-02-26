@@ -28,13 +28,17 @@ def calculate_finances(current_check, stored_totals):
         tattoo_savings = total_savings * tattoo_savings_percent
         future_wedding_savings = total_savings * future_wedding_savings_percent
 
-        tattoo_savings_total = load_variable("tattoo_savings_total")
-        tattoo_savings_total = update_totals(tattoo_savings_total, tattoo_savings)
-        save_variable("tattoo_savings_total", tattoo_savings_total)
+        savings_data = {
+            "tattoo_savings": {
+                "added": total_savings * tattoo_savings_percent,
+                "total": load_variable("tattoo_savings_total")
+             },
+            "wedding_savings": {
+                "added": total_savings * future_wedding_savings_percent,
+                "total": load_variable("future_wedding_savings_total")
+            }
+        }
 
-        future_wedding_savings_total = load_variable("future_wedding_savings_total")
-        future_wedding_savings_total = update_totals(future_wedding_savings_total, future_wedding_savings)
-        save_variable("future_wedding_savings_total", future_wedding_savings_total)
     return {
         "summary": {
             "after_bills": round(after_bills, 2),
@@ -49,19 +53,18 @@ def calculate_finances(current_check, stored_totals):
             "house_savings_added": house_savings,
             "travel_savings_added": travel_savings,
             "random_investing_added": random_investing,
-
-            "tattoo_savings_added": tattoo_savings,
-            "tattoo_savings_total": tattoo_savings_total,
-            
-            "wedding_savings_added": future_wedding_savings,
-            "wedding_savings_total": future_wedding_savings_total,
-        }
+        },
+        "non-invested_savings_totals": savings_data,
     }
 
 def update_totals(total, amount, limit=None):
     if limit is not None and total >= limit:
         total = 0
     return total + amount
+
+def apply_savings_updates(savings_data):
+    for key, data in savings_data.items():
+        save_variable(f"{key}_savings_total", data["total"])
 
 def apply_updates(results):
     """

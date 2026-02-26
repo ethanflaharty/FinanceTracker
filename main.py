@@ -3,7 +3,7 @@ from tkinter import ttk
 from constants import *
 from variable_saves import load_variable, save_variable
 from process_check import process_check
-from calculate_finances import calculate_finances, apply_updates
+from calculate_finances import calculate_finances, apply_updates, apply_savings_updates
 
 window = tk.Tk()
 window.title("Finance Tracker")
@@ -14,6 +14,7 @@ window.columnconfigure(2, weight=1)
 
 bills_labels = {}
 allocation_labels = {}
+savings_labels = {}
 
 def format_name(name):
     return name.replace("_", " ").title()
@@ -31,6 +32,8 @@ def on_calculate():
     results = calculate_finances(current_check, stored_totals)
     remaining = results["summary"]["remaining"]
     apply_updates(results)
+
+    savings_data = results["non-invested_savings_totals"]
 
     # This creates labels if they don't exist
     for index, (bill, total) in enumerate(results["bills"].items()):
@@ -70,6 +73,28 @@ def on_calculate():
             amount_label.config(text=f"${value:.2f}")
 
         name_label.config(text=display_name)
+
+    start_row = len(allocation_labels)
+    for i, (key, data) in enumerate(savings_data.items()):
+        row_index = start_row + i
+        if key not in savings_labels:
+            name_label = tk.Label(allocation_frame)
+            added_label = tk.Label(allocation_frame)
+            total_label = tk.Label(allocation_frame)
+
+            name_label.grid(row=row_index, column=0, sticky="w", padx=5)
+            added_label.grid(row=row_index, column=1, sticky="e", padx=5)
+            total_label.grid(row=row_index, column=2, sticky="e", padx=5)
+
+            savings_labels[key] = (name_label, added_label, total_label)
+
+        
+        name_label, added_label, total_label = savings_labels[key]
+        name_label.config(text=format_name(key))
+        added_label.config(text=f"+${data['added']:.2f}")
+        total_label.config(text=f"${data['total']:.2f}")
+
+    apply_savings_updates(savings_data)
 
     # Config updates the label created later so it doesn't have to get remade
     result_label.config(text=f"Remaining: ${remaining:.2f}")

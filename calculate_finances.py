@@ -8,7 +8,6 @@ def calculate_finances(current_check, stored_totals):
 
     #Bills
     for bill, old_total in stored_totals.items():
-        total = stored_totals[bill]
         amount = current_payments[bill]
         limit = limits[bill]
         bills_results[bill] = update_totals(old_total, amount, limit)
@@ -44,11 +43,18 @@ def calculate_finances(current_check, stored_totals):
         "bills": bills_results,
         "allocation": {
             "guilt_free": guilt_free_spending,
+
             "total_savings": total_savings,
-        },
-        "savings_totals": {
-            "tattoo_total": tattoo_savings_total,
-            "wedding_total": future_wedding_savings_total
+
+            "house_savings_added": house_savings,
+            "travel_savings_added": travel_savings,
+            "random_investing_added": random_investing,
+
+            "tattoo_savings_added": tattoo_savings,
+            "tattoo_savings_total": tattoo_savings_total,
+            
+            "wedding_savings_added": future_wedding_savings,
+            "wedding_savings_total": future_wedding_savings_total,
         }
     }
 
